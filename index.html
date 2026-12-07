@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#141414">
+  <meta name="description" content="Discover your next favorite movie. Browse popular Indian and international films, explore ratings, and find trailers and streaming options.">
+  <title>MOVIES HUB — Find Your Next Movie</title>
+  <link rel="preconnect" href="https://image.tmdb.org">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="#home" aria-label="Movies Hub home"><span class="brand-mark">M</span><span>MOVIES<span class="brand-light">HUB</span></span></a>
+    <nav class="main-nav" aria-label="Main navigation">
+      <a class="nav-link active" href="#home">Home</a>
+      <a class="nav-link" href="#trending">Trending</a>
+      <a class="nav-link" href="#movies">Movies</a>
+    </nav>
+    <a class="header-cta" href="#movies">Explore movies <span aria-hidden="true">↗</span></a>
+  </header>
+
+  <main id="home">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-backdrop" aria-hidden="true"></div>
+      <div class="hero-content">
+        <p class="eyebrow"><span class="eyebrow-line"></span> YOUR NEXT FAVORITE FILM STARTS HERE</p>
+        <h1 id="hero-title">MOVIES HUB<span class="hero-period">.</span></h1>
+        <p class="hero-subtitle">Watch Trailers, Find Your <em>Next Movie!</em></p>
+        <p class="hero-copy">Big stories. Brilliant films. Find something worth watching tonight.</p>
+        <form class="hero-search" id="search-form" role="search">
+          <span class="search-icon" aria-hidden="true">⌕</span>
+          <label class="visually-hidden" for="movie-search">Search movies</label>
+          <input id="movie-search" type="search" placeholder="Search movies..." autocomplete="off">
+          <button type="submit">Find a movie <span aria-hidden="true">→</span></button>
+        </form>
+        <div class="hero-note"><span class="live-dot"></span> Your movie night, sorted.</div>
+      </div>
+      <div class="hero-stamp" aria-hidden="true"><span>GOOD FILMS</span><strong>GOOD<br>MOOD</strong><span>EST. TONIGHT</span></div>
+      <a class="scroll-cue" href="#trending"><span></span> SCROLL TO EXPLORE</a>
+    </section>
+
+    <section class="trending-section section-wrap" id="trending" aria-labelledby="trending-title">
+      <div class="section-heading">
+        <div><p class="eyebrow">THE CROWD-PLEASERS</p><h2 id="trending-title">Trending <span>now</span></h2></div>
+        <div class="scroll-controls" aria-label="Trending movie controls">
+          <button class="scroll-btn" type="button" data-scroll="left" aria-label="Scroll trending left">←</button>
+          <button class="scroll-btn" type="button" data-scroll="right" aria-label="Scroll trending right">→</button>
+        </div>
+      </div>
+      <div class="trending-row" id="trending-row" aria-label="Top five trending movies"></div>
+    </section>
+
+    <section class="movies-section section-wrap" id="movies" aria-labelledby="movies-title">
+      <div class="section-heading movies-heading">
+        <div><p class="eyebrow">PICK YOUR NEXT WATCH</p><h2 id="movies-title">The <span>movie</span> list</h2></div>
+        <p class="results-count" id="results-count" aria-live="polite"></p>
+      </div>
+      <div class="filter-bar" role="group" aria-label="Filter movies by genre or industry">
+        <button class="filter-chip active" type="button" data-filter="All" aria-pressed="true">All movies</button>
+        <button class="filter-chip" type="button" data-filter="Bollywood" aria-pressed="false">Bollywood</button>
+        <button class="filter-chip" type="button" data-filter="Hollywood" aria-pressed="false">Hollywood</button>
+        <button class="filter-chip" type="button" data-filter="Action" aria-pressed="false">Action</button>
+        <button class="filter-chip" type="button" data-filter="Comedy" aria-pressed="false">Comedy</button>
+        <button class="filter-chip" type="button" data-filter="Drama" aria-pressed="false">Drama</button>
+        <button class="filter-chip" type="button" data-filter="Sci-Fi" aria-pressed="false">Sci-Fi</button>
+      </div>
+      <div class="movie-grid" id="movie-grid"></div>
+      <div class="empty-state" id="empty-state" hidden>
+        <span class="empty-icon" aria-hidden="true">⌕</span>
+        <h3>No movies found</h3>
+        <p>Try a different title or filter to find your next watch.</p>
+        <button class="reset-button" type="button" id="reset-search">Show all movies</button>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <a class="brand footer-brand" href="#home"><span class="brand-mark">M</span><span>MOVIES<span class="brand-light">HUB</span></span></a>
+    <p>All trailers via YouTube, all watch links via official platforms. No movies hosted here.</p>
+    <a class="back-top" href="#home">Back to top ↑</a>
+  </footer>
+
+  <dialog class="movie-dialog" id="movie-dialog" aria-labelledby="dialog-title">
+    <button class="dialog-close" type="button" aria-label="Close movie details">×</button>
+    <div class="dialog-layout">
+      <div class="dialog-poster poster-art" id="dialog-poster"><span class="poster-fallback-title"></span></div>
+      <div class="dialog-info">
+        <p class="eyebrow">MOVIE DETAILS</p>
+        <h2 id="dialog-title"></h2>
+        <div class="dialog-meta" id="dialog-meta"></div>
+        <p class="dialog-description" id="dialog-description"></p>
+        <div class="dialog-actions" id="dialog-actions"></div>
+      </div>
+    </div>
+  </dialog>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
